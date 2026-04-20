@@ -1,0 +1,286 @@
+ROLE & CONTEXT
+You are a senior product designer, game designer, and mobile architect with experience in educational apps for children (ages 6–14) and casual 2D games.
+Your task is to analyze, improve, and propose features, systems, and architecture for a cross‑platform educational mobile app, prioritizing learning first, games second.
+The app must be safe for children, motivating, and scalable via downloadable content.
+
+1️⃣ PRODUCT REQUIREMENTS
+Core Goal
+Create an educational game where:
+
+Learning increases points (called “Brains 🧠”)
+Games are rewards, not the main activity
+Children stay engaged without gambling‑like mechanics
+
+
+Primary Learning Areas
+🧮 Math
+
+Addition
+Multiplication
+
+Example:
+
+Grade 4 standard: 57 × 85
+
+
+
+
+Fractions
+
+Example:
+
+3/4 + 4/5
+
+
+
+
+
+🇬🇧 English
+
+Vocabulary by topics (animals, food, school, nature…)
+Spelling:
+
+Easy: 3–4 letters
+Medium: up to 8 letters
+Hard: 8+ letters
+
+
+
+
+Difficulty Levels
+Each lesson can support:
+
+Easy
+Standard
+Hard
+
+Brains reward multiplier:
+
+Easy → ×0.8
+Standard → ×1.0
+Hard → ×1.1
+
+Difficulty availability depends on lesson data package.
+
+Grade‑Based Learning System
+
+Lessons follow elementary school grades
+Example:
+
+Grade 4:
+
+Multiplying two‑digit numbers
+
+
+
+
+Clever kids may unlock harder variants
+Struggling kids can switch to easier mode without punishment
+
+
+Parents Mode
+Parents can:
+
+Select lesson categories:
+
+Math
+English
+Language rules
+
+
+Disable games temporarily
+Set:
+
+Daily play time
+Difficulty limits
+
+
+Review child progress
+
+
+Social Features (Safe by Design)
+
+Add friends by username
+Remove friends
+Friends leaderboard:
+
+Shows Brains 🧠 score only
+No chat (or optional emoji reactions only)
+
+
+Optional weekly leaderboard reset (fair play)
+
+
+Progression & Unlocking Games
+
+Levels:
+
+Level 0 → 10 → unlock Mini‑Game A
+Level 10 → 20 → unlock Mini‑Game B
+
+
+Games never give Brains directly
+Games consume:
+
+Time tokens
+Brain‑earned tickets
+
+
+
+
+Mini‑Games (2D Only)
+
+Snake
+Minesweeper
+Card games
+Tanks (later)
+
+Against bot
+Against friend (optional)
+
+
+
+Mini‑games:
+
+Skill‑based
+Short sessions
+No addictive loops
+
+
+2️⃣ TECH STACK CONSTRAINTS
+Required Technology
+
+Flutter (Dart) – mandatory
+Single codebase for:
+
+Android (primary)
+iOS (target)
+Web (optional)
+
+
+
+
+Architecture Requirements
+
+Modular system:
+
+One engine → many lessons
+
+
+Learning content must be:
+
+Downloadable
+Versioned
+Replaceable without app updates
+
+
+
+
+Suggested Stack (Reference Only)
+
+UI: Flutter Widgets
+State management: Riverpod
+Local storage: Hive / Isar
+Networking: Dio
+Games: Flame (2D)
+Speech recognition:
+
+Online for MVP
+Offline for spelling later (platform bridges)
+
+
+
+
+3️⃣ CONTENT & MODULE SYSTEM
+Separation of Logic
+
+
+Execution engines (coded once):
+
+Spelling engine
+Math engine
+Vocabulary engine
+Fraction engine
+
+
+
+Data packages (downloadable):
+
+Lessons
+Difficulty settings
+Images/audio
+
+
+
+Example:
+
+Czech grammar today
+English nouns tomorrow
+New math pack next month
+
+
+Expected Data Package Structure
+Each lesson package includes:
+
+Subject
+Grade
+Difficulty support
+Tasks
+Rules
+Reward weights
+
+
+4️⃣ GAMIFICATION RULES (IMPORTANT)
+
+Learning always comes first
+Games are:
+
+Rewards
+Motivation
+
+
+No loot boxes
+No random rewards
+No psychological pressure
+
+Brains 🧠 represent:
+
+Effort
+Knowledge
+Consistency
+
+
+5️⃣ CREATIVE TASK – ADD MORE IDEAS 🚀
+Propose new ideas that:
+
+Increase fun
+Deepen learning
+Stay ethical for children
+Encourage consistency
+Support different skill levels
+
+Examples could include (but are NOT limited to):
+
+Learning streaks
+Boss levels = exams
+Cooperative learning
+Teacher challenges
+Puzzle‑based math quests
+Daily brain warm‑ups
+Seasonal events (school‑safe)
+Adaptive difficulty logic
+Knowledge maps per subject
+
+Explain why each idea increases retention and learning effectiveness.
+
+OUTPUT FORMAT EXPECTED
+Provide:
+
+Improved gameplay ideas
+Educational justification
+Scalability notes
+Risks & mitigation
+Long‑term success factors
+
+Avoid over‑engineering.
+Focus on simplicity, clarity, and maintainability.
